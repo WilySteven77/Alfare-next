@@ -189,7 +189,7 @@ export default function TecnicoPage() {
   return (
     <>
       <header className="header">
-        <Link href="/" className="logo">AlfaRed<span> Gestión Técnica</span></Link>
+        <Link href="/" className="logo">AlfaRed<span> Gestión Técnica v2</span></Link>
         <nav className="navbar">
           <Link href="/">Inicio</Link>
           <Link href="/cuenta">Mi cuenta</Link>
@@ -206,8 +206,8 @@ export default function TecnicoPage() {
           <button type="button" className="btn" onClick={openCreate}>Crear usuario</button>
         </div>
 
-        {message && <p role="status" style={{ color: '#187a3d' }}>{message}</p>}
-        {error && <p role="alert" style={{ color: '#b42318' }}>{error}</p>}
+        {message && <p role="status" style={{ color: '#2e7d32' }}>{message}</p>}
+        {error && <p role="alert" style={{ color: '#c62828' }}>{error}</p>}
 
         <section className="card" style={{ marginTop: '1.5rem' }}>
           <div className="card-body">
