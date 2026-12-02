@@ -13,7 +13,6 @@ const EMPTY_FORM = {
   direccion: '',
   tipo_servicio: '',
   observaciones: '',
-  activo: true,
 };
 
 const SERVICE_LABELS = {
@@ -142,7 +141,6 @@ export default function TecnicoPage() {
       direccion: user.direccion || '',
       tipo_servicio: user.tipo_servicio || '',
       observaciones: user.observaciones || '',
-      activo: Boolean(user.activo),
     });
     setEditingId(user.id_cliente);
     setModal('edit');
@@ -189,7 +187,7 @@ export default function TecnicoPage() {
   return (
     <>
       <header className="header">
-        <Link href="/" className="logo">AlfaRed<span> Gestión Técnica v2</span></Link>
+        <Link href="/" className="logo">AlfaRed<span> Gestión Técnica v3</span></Link>
         <nav className="navbar">
           <Link href="/">Inicio</Link>
           <Link href="/cuenta">Mi cuenta</Link>
@@ -200,10 +198,10 @@ export default function TecnicoPage() {
       <main className="container-narrow" style={{ padding: '3rem 1rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <div>
-            <h1 className="heading">Sistema de Gestión de Técnicos</h1>
+            <h1 className="heading">Panel de Gestión Técnica</h1>
             <p className="muted">Usuarios de servicio registrados en AlfaRed Energía y Telecomunicaciones.</p>
           </div>
-          <button type="button" className="btn" onClick={openCreate}>Crear usuario</button>
+          <button type="button" className="btn" onClick={openCreate} style={{ backgroundColor: '#1d4ed8', color: '#fff', borderRadius: '.4rem' }}>Nuevo usuario</button>
         </div>
 
         {message && <p role="status" style={{ color: '#2e7d32' }}>{message}</p>}
@@ -231,11 +229,23 @@ export default function TecnicoPage() {
                     <td style={{ padding: '.7rem' }}>{user.email}</td>
                     <td style={{ padding: '.7rem' }}>{user.telefono}</td>
                     <td style={{ padding: '.7rem' }}>{SERVICE_LABELS[user.tipo_servicio] || user.tipo_servicio}</td>
-                    <td style={{ padding: '.7rem' }}>{user.activo ? 'Activo' : 'Inactivo'}</td>
+                    <td style={{ padding: '.7rem' }}>
+                      <span style={{
+                        display: 'inline-block',
+                        padding: '.2rem .6rem',
+                        borderRadius: '999px',
+                        fontSize: '.85em',
+                        fontWeight: 600,
+                        backgroundColor: user.activo ? '#e6f4ea' : '#fce8e6',
+                        color: user.activo ? '#187a3d' : '#b42318',
+                      }}>
+                        {user.activo ? 'Activo' : 'Inactivo'}
+                      </span>
+                    </td>
                     <td style={{ padding: '.7rem', whiteSpace: 'nowrap' }}>
-                      <button type="button" className="btn" onClick={() => { setSelected(user); setModal('view'); }}>Ver</button>{' '}
-                      <button type="button" className="btn" onClick={() => openEdit(user)}>Editar</button>{' '}
-                      <button type="button" className="btn" onClick={() => { setSelected(user); setModal('delete'); }}>Retirar</button>
+                      <button type="button" className="btn" onClick={() => { setSelected(user); setModal('view'); }} style={{ backgroundColor: '#334155', color: '#fff', borderRadius: '.4rem' }}>Ver</button>{' '}
+                      <button type="button" className="btn" onClick={() => openEdit(user)} style={{ backgroundColor: '#1d4ed8', color: '#fff', borderRadius: '.4rem' }}>Editar</button>{' '}
+                      <button type="button" className="btn" onClick={() => { setSelected(user); setModal('delete'); }} style={{ backgroundColor: '#b42318', color: '#fff', borderRadius: '.4rem' }}>Retirar</button>
                     </td>
                   </tr>)}
                 </tbody>
@@ -263,7 +273,7 @@ export default function TecnicoPage() {
               <textarea id="incidentDescription" className="box" required value={incidentForm.descripcion} onChange={(event) => setIncidentForm({ ...incidentForm, descripcion: event.target.value })} />
               <label htmlFor="incidentLocation">Ubicación</label>
               <input id="incidentLocation" className="box" required value={incidentForm.ubicacion} onChange={(event) => setIncidentForm({ ...incidentForm, ubicacion: event.target.value })} />
-              <button type="submit" className="btn">Registrar incidencia</button>
+              <button type="submit" className="btn" style={{ backgroundColor: '#187a3d', color: '#fff', borderRadius: '.4rem' }}>Registrar incidencia</button>
             </form>
           </div>
         </section>
@@ -277,7 +287,7 @@ export default function TecnicoPage() {
             {incidentLoading ? <p>Cargando incidencias...</p> : incidents.length === 0 ? <p>No hay incidencias pendientes en esta cola.</p> : (
               <div style={{ overflowX: 'auto' }}><table style={{ width: '100%', borderCollapse: 'collapse' }}><thead><tr>{['ID', 'Cliente', 'Tipo', 'Prioridad', 'Descripción', 'Fecha', 'Estado'].map((title) => <th key={title} style={{ textAlign: 'left', padding: '.7rem', borderBottom: '1px solid #ddd' }}>{title}</th>)}</tr></thead><tbody>{incidents.map((incident) => <tr key={incident.id_incidencia}><td style={{ padding: '.7rem' }}>{incident.id_incidencia}</td><td style={{ padding: '.7rem' }}>{incident.nombre_cliente}</td><td style={{ padding: '.7rem' }}>{INCIDENT_TYPES[incident.tipo] || incident.tipo}</td><td style={{ padding: '.7rem' }}>{PRIORITY_LABELS[incident.prioridad] || incident.prioridad}</td><td style={{ padding: '.7rem' }}>{incident.descripcion}</td><td style={{ padding: '.7rem' }}>{new Date(incident.fecha_registro).toLocaleString()}</td><td style={{ padding: '.7rem' }}>{incident.estado}</td></tr>)}</tbody></table></div>
             )}
-            <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>{Object.entries(INCIDENT_TYPES).map(([type, label]) => <button key={type} type="button" className="btn" onClick={() => takeNextIncident(type)}>Atender siguiente: {label}</button>)}</div>
+            <div style={{ display: 'flex', gap: '.6rem', flexWrap: 'wrap', marginTop: '1rem' }}>{Object.entries(INCIDENT_TYPES).map(([type, label]) => <button key={type} type="button" className="btn" onClick={() => takeNextIncident(type)} style={{ backgroundColor: '#0f766e', color: '#fff', borderRadius: '.4rem' }}>Atender siguiente: {label}</button>)}</div>
           </div>
         </section>
       </main>
@@ -297,35 +307,9 @@ export default function TecnicoPage() {
             </select>
             <label htmlFor="observaciones">Observaciones (opcional)</label>
             <textarea id="observaciones" className="box" value={form.observaciones} onChange={(event) => setForm({ ...form, observaciones: event.target.value })} />
-            
-            <div style={{ marginTop: '.8rem', display: 'flex', gap: '1rem' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '.5rem', cursor: 'pointer', fontWeight: 500 }}>
-                <input
-                  type="radio"
-                  name="cliente_activo"
-                  value="true"
-                  checked={form.activo === true}
-                  onChange={() => setForm({ ...form, activo: true })}
-                  style={{ cursor: 'pointer' }}
-                />
-                Activo
-              </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '.5rem', cursor: 'pointer', fontWeight: 500 }}>
-                <input
-                  type="radio"
-                  name="cliente_activo"
-                  value="false"
-                  checked={form.activo === false}
-                  onChange={() => setForm({ ...form, activo: false })}
-                  style={{ cursor: 'pointer' }}
-                />
-                Inactivo
-              </label>
-            </div>
-
             <div style={{ display: 'flex', gap: '.8rem', marginTop: '1rem' }}>
-              <button type="submit" className="btn">Guardar</button>
-              <button type="button" className="btn" onClick={() => setModal(null)}>Cancelar</button>
+              <button type="submit" className="btn" style={{ backgroundColor: '#1d4ed8', color: '#fff', borderRadius: '.4rem' }}>Guardar</button>
+              <button type="button" className="btn" onClick={() => setModal(null)} style={{ backgroundColor: '#64748b', color: '#fff', borderRadius: '.4rem' }}>Cancelar</button>
             </div>
           </div>
         </form>
